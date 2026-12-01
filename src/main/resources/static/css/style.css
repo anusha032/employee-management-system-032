@@ -1,0 +1,57 @@
+body {
+    background-color: #f4f7fc;
+}
+
+.page-wrap {
+    max-width: 1360px;
+    margin: 0 auto;
+}
+
+.navbar-brand {
+    font-size: 1.25rem;
+}
+
+.card {
+    border: 0;
+    border-radius: 12px;
+}
+
+.card-header {
+    background-color: #fff;
+    border-bottom: 1px solid #dee2e6;
+    padding: 0.9rem 1rem;
+}
+
+.table thead th {
+    white-space: nowrap;
+    border-bottom: 2px solid #dee2e6;
+}
+
+.table td {
+    padding-top: 0.7rem;
+    padding-bottom: 0.7rem;
+}
+
+.btn-edit {
+    background-color: #ffc107;
+    border-color: #ffc107;
+    color: #000;
+}
+
+.btn-edit:hover {
+    background-color: #e0a800;
+    border-color: #d39e00;
+}
+
+#alertBox {
+    position: sticky;
+    top: 8px;
+    z-index: 1050;
+}
+
+@media (max-width: 576px) {
+    main {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+}
