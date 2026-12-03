@@ -1,8 +1,7 @@
 target/
-.idea/
-*.iml
-.vscode/
-.DS_Store
+data/
 *.log
-application-local.properties
-.env
+.idea/
+.vscode/
+*.iml
+.DS_Store

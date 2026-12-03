@@ -1,57 +1,187 @@
-body {
-    background-color: #f4f7fc;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-.page-wrap {
-    max-width: 1360px;
-    margin: 0 auto;
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f4ff;
+    color: #29283b;
+}
+
+.navbar {
+    background: linear-gradient(100deg, #5945d4, #9580f5);
+    padding: 15px;
 }
 
 .navbar-brand {
-    font-size: 1.25rem;
+    font-size: 21px;
 }
 
-.card {
-    border: 0;
+.welcome-banner {
+    background: linear-gradient(110deg, #6250dc, #a18cf7);
+    color: white;
+    padding: 45px 20px;
+    border-radius: 16px;
+    margin-top: 10px;
+    box-shadow: 0 5px 18px rgba(90, 70, 200, 0.15);
+}
+
+.welcome-banner h1 {
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.welcome-banner p {
+    margin: 0;
+    font-size: 16px;
+}
+
+.home-card {
+    background: white;
+    padding: 35px 25px;
+    border-radius: 15px;
+    min-height: 250px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+    transition: 0.3s;
+}
+
+.home-card:hover {
+    transform: translateY(-6px);
+}
+
+.home-card h4 {
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.home-card p {
+    color: #777;
+    line-height: 1.6;
+}
+
+.icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.purple-btn {
+    background: linear-gradient(100deg, #604cdb, #806ced);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    transition: 0.3s;
+}
+
+.purple-btn:hover {
+    background: #4935c5;
+    color: white;
+    transform: scale(1.03);
+}
+
+.section-title {
+    margin-bottom: 20px;
+}
+
+.section-title h2 {
+    color: #5946cf;
+    font-weight: bold;
+}
+
+.section-title p {
+    color: #777;
+}
+
+.custom-card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+}
+
+.custom-card h5 {
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.form-control,
+.form-select {
+    padding: 11px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #8069ed;
+    box-shadow: 0 0 0 0.2rem rgba(128,105,237,0.15);
+}
+
+.report-card {
+    background: #faf9ff;
+    border: 1px solid #eeeaff;
     border-radius: 12px;
+    padding: 22px;
+    height: 100%;
+    text-align: center;
 }
 
-.card-header {
-    background-color: #fff;
-    border-bottom: 1px solid #dee2e6;
-    padding: 0.9rem 1rem;
+.report-card h5 {
+    color: #5946cf;
+    margin-bottom: 15px;
+}
+
+.report-card label {
+    display: block;
+    text-align: left;
+    font-size: 14px;
+}
+
+.table {
+    margin-bottom: 0;
 }
 
 .table thead th {
+    background: #6250d5;
+    color: white;
+    padding: 14px;
     white-space: nowrap;
-    border-bottom: 2px solid #dee2e6;
 }
 
-.table td {
-    padding-top: 0.7rem;
-    padding-bottom: 0.7rem;
+.table tbody td {
+    padding: 13px;
+    vertical-align: middle;
 }
 
-.btn-edit {
-    background-color: #ffc107;
-    border-color: #ffc107;
-    color: #000;
+.purple-badge {
+    background: #6955df;
+    color: white;
+    padding: 9px 12px;
 }
 
-.btn-edit:hover {
-    background-color: #e0a800;
-    border-color: #d39e00;
+footer {
+    color: #888;
+    font-size: 13px;
+    padding: 15px;
 }
 
-#alertBox {
-    position: sticky;
-    top: 8px;
-    z-index: 1050;
-}
+@media (max-width: 768px) {
+    .welcome-banner h1 {
+        font-size: 24px;
+    }
 
-@media (max-width: 576px) {
-    main {
-        padding-left: 1rem !important;
-        padding-right: 1rem !important;
+    .home-card {
+        min-height: auto;
+    }
+
+    .custom-card {
+        padding: 18px;
     }
 }
