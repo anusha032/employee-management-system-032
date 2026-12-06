@@ -1,0 +1,561 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Employee Management</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+
+        body {
+            background: #f3f0fa;
+            font-family: Arial, sans-serif;
+        }
+
+        .header {
+            background: #6d28d9;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .container-box {
+            max-width: 750px;
+            margin: 40px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #ddd;
+        }
+
+        .btn-primary {
+            background: #6d28d9;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: #4c1d95;
+        }
+
+        .form-label {
+            font-weight: bold;
+        }
+
+        .form-check {
+            margin-bottom: 8px;
+        }
+
+        .form-check-input:checked {
+            background-color: #6d28d9;
+            border-color: #6d28d9;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Header -->
+
+    <div class="header">
+
+        <h2>Employee Management System</h2>
+
+        <p>Manage Employee Details</p>
+
+    </div>
+
+
+    <!-- Employee Form -->
+
+    <div class="container-box">
+
+        <h3 id="formHeading" class="text-center mb-4">
+            Add Employee
+        </h3>
+
+        <div id="message"></div>
+
+        <form id="employeeForm">
+
+            <!-- Employee Number -->
+
+            <input type="hidden" id="empNo">
+
+
+            <!-- Employee Name -->
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Employee Name
+                </label>
+
+                <input type="text"
+                       id="empName"
+                       class="form-control"
+                       placeholder="Enter Employee Name"
+                       pattern="[A-Za-z]+( [A-Za-z]+)*"
+                       title="Enter letters only. Numbers and special characters are not allowed."
+                       oninput="this.value = this.value.replace(/[^a-zA-Z ]/g, '').replace(/ +/g, ' ').replace(/^ /, '')"
+                       required>
+
+            </div>
+
+
+            <!-- Date of Joining -->
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Date of Joining
+                </label>
+
+                <input type="date"
+                       id="doj"
+                       class="form-control"
+                       required>
+
+            </div>
+
+
+            <!-- Gender Radio Buttons -->
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Gender
+                </label>
+
+                <div class="form-check">
+
+                    <input class="form-check-input"
+                           type="radio"
+                           name="gender"
+                           id="male"
+                           value="Male"
+                           required>
+
+                    <label class="form-check-label" for="male">
+                        Male
+                    </label>
+
+                </div>
+
+
+                <div class="form-check">
+
+                    <input class="form-check-input"
+                           type="radio"
+                           name="gender"
+                           id="female"
+                           value="Female">
+
+                    <label class="form-check-label" for="female">
+                        Female
+                    </label>
+
+                </div>
+
+
+                <div class="form-check">
+
+                    <input class="form-check-input"
+                           type="radio"
+                           name="gender"
+                           id="other"
+                           value="Other">
+
+                    <label class="form-check-label" for="other">
+                        Other
+                    </label>
+
+                </div>
+
+            </div>
+
+
+            <!-- Basic Salary -->
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Basic Salary
+                </label>
+
+                <input type="number"
+                       id="bsalary"
+                       class="form-control"
+                       placeholder="Enter Basic Salary"
+                       min="0.01"
+                       step="0.01"
+                       required>
+
+            </div>
+
+
+            <!-- Buttons -->
+
+            <div class="d-flex gap-2 flex-wrap">
+
+                <button type="submit"
+                        class="btn btn-primary"
+                        id="saveBtn">
+
+                    Add Employee
+
+                </button>
+
+
+                <button type="reset"
+                        class="btn btn-secondary"
+                        id="clearBtn">
+
+                    Clear
+
+                </button>
+
+            </div>
+
+        </form>
+
+
+        <hr class="my-4">
+
+
+        <!-- Navigation Buttons -->
+
+        <div class="d-flex gap-2 flex-wrap">
+
+            <a href="employee-records.html"
+               class="btn btn-success">
+
+                View Employee Records
+
+            </a>
+
+
+            <a href="employee-reports.html"
+               class="btn btn-info text-white">
+
+                Employee Reports
+
+            </a>
+
+
+            <a href="index.html"
+               class="btn btn-dark">
+
+                Home
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- JavaScript -->
+
+    <script>
+
+        const API = "/api/v1/employees";
+
+        const form = document.getElementById("employeeForm");
+
+
+        // API Request Function
+
+        async function request(url, options = {}) {
+
+            const response = await fetch(url, {
+
+                ...options,
+
+                headers: {
+
+                    "Content-Type": "application/json",
+
+                    ...(options.headers || {})
+
+                }
+
+            });
+
+            if (response.status === 204) {
+                return null;
+            }
+
+            const data = await response.json().catch(() => null);
+
+            if (!response.ok) {
+
+                throw new Error(
+                    data?.message || "Something went wrong!"
+                );
+
+            }
+
+            return data;
+
+        }
+
+
+        // Display Message
+
+        function showMessage(message, success = true) {
+
+            document.getElementById("message").innerHTML = `
+
+                <div class="alert alert-${success ? 'success' : 'danger'}">
+
+                    ${message}
+
+                </div>
+
+            `;
+
+        }
+
+
+        // Add or Update Employee
+
+        form.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+
+            const empNo = document.getElementById("empNo").value;
+
+            const empName = document.getElementById("empName").value.trim();
+
+            const doj = document.getElementById("doj").value;
+
+            const gender = document.querySelector(
+                'input[name="gender"]:checked'
+            )?.value;
+
+            const bsalary = Number(
+                document.getElementById("bsalary").value
+            );
+
+
+            // Name Validation
+
+            const namePattern = /^[A-Za-z]+( [A-Za-z]+)*$/;
+
+            if (!namePattern.test(empName)) {
+
+                showMessage(
+                    "Employee name must contain only characters.",
+                    false
+                );
+
+                return;
+
+            }
+
+
+            // Gender Validation
+
+            if (!gender) {
+
+                showMessage(
+                    "Please select your gender.",
+                    false
+                );
+
+                return;
+
+            }
+
+
+            // Salary Validation
+
+            if (bsalary <= 0 || !Number.isFinite(bsalary)) {
+
+                showMessage(
+                    "Please enter a valid basic salary.",
+                    false
+                );
+
+                return;
+
+            }
+
+
+            // Employee Object
+
+            const employee = {
+
+                empName: empName,
+
+                doj: doj,
+
+                gender: gender,
+
+                bsalary: bsalary
+
+            };
+
+
+            try {
+
+                if (empNo) {
+
+                    // Update Employee
+
+                    await request(`${API}/${empNo}`, {
+
+                        method: "PUT",
+
+                        body: JSON.stringify(employee)
+
+                    });
+
+                    showMessage(
+                        "Employee details updated successfully!"
+                    );
+
+                }
+
+                else {
+
+                    // Add Employee
+
+                    await request(API, {
+
+                        method: "POST",
+
+                        body: JSON.stringify(employee)
+
+                    });
+
+                    showMessage(
+                        "Employee added successfully!"
+                    );
+
+                }
+
+
+                // Clear Form
+
+                form.reset();
+
+                document.getElementById("empNo").value = "";
+
+
+                // Change Heading
+
+                document.getElementById("formHeading").textContent =
+                    "Add Employee";
+
+                document.getElementById("saveBtn").textContent =
+                    "Add Employee";
+
+
+            }
+
+            catch(error) {
+
+                showMessage(error.message, false);
+
+            }
+
+        });
+
+
+        // Load Employee Details for Editing
+
+        async function loadEmployeeForEdit() {
+
+            const params = new URLSearchParams(
+                window.location.search
+            );
+
+            const id = params.get("edit");
+
+            if (!id) {
+                return;
+            }
+
+
+            try {
+
+                const employee = await request(`${API}/${id}`);
+
+
+                document.getElementById("empNo").value =
+                    employee.empNo;
+
+                document.getElementById("empName").value =
+                    employee.empName;
+
+                document.getElementById("doj").value =
+                    employee.doj;
+
+                document.querySelector(
+                    `input[name="gender"][value="${employee.gender}"]`
+                ).checked = true;
+
+                document.getElementById("bsalary").value =
+                    employee.bsalary;
+
+
+                // Change Heading
+
+                document.getElementById("formHeading").textContent =
+                    "Edit Employee";
+
+                document.getElementById("saveBtn").textContent =
+                    "Update Employee";
+
+
+            }
+
+            catch(error) {
+
+                showMessage(error.message, false);
+
+            }
+
+        }
+
+
+        // Clear Button
+
+        document.getElementById("clearBtn").addEventListener(
+            "click",
+            function() {
+
+                document.getElementById("empNo").value = "";
+
+                document.getElementById("formHeading").textContent =
+                    "Add Employee";
+
+                document.getElementById("saveBtn").textContent =
+                    "Add Employee";
+
+                document.getElementById("message").innerHTML = "";
+
+            }
+        );
+
+
+        // Run Edit Function
+
+        loadEmployeeForEdit();
+
+    </script>
+
+</body>
+
+</html>
